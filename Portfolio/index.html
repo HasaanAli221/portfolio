@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee9dc">
+
+    <title>Hasaan Ali | Interactive Sketchbook</title>
+  <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="tear-stage">
+            <div class="tear-paper left"></div>
+            <div class="tear-paper right"></div>
+            <div class="tear-mark">HA</div>
+        </div>
+
+        <p>
+            Turning a page into a world
+            <span class="dots">...</span>
+        </p>
+    </div>
+
+    <header class="topbar">
+
+        <a class="wordmark" href="#" aria-label="Hasaan Ali home">
+            HAS<span>AAN</span>.
+        </a>
+
+        <div class="top-note">
+            A DIGITAL SKETCHBOOK <b>✳</b> 2026
+        </div>
+
+        <div class="top-actions">
+            <button
+                id="replayIntro"
+                class="small-button"
+                aria-label="Replay paper opening">
+                REPLAY INTRO ↻
+            </button>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                BS ARTIFICIAL INTELLIGENCE · UET LAHORE
+            </p>
+
+            <h1>
+                Ideas, experiments<br>
+                & <em>happy accidents.</em>
+            </h1>
+
+            <p class="intro-copy">
+                I'm Hasaan, a developer in progress exploring code,
+                interactive worlds and the things that happen when
+                curiosity gets its hands dirty.
+            </p>
+
+            <div class="intro-actions">
+
+                <button id="enterWorld" class="primary-button">
+                    ENTER THE WORLD <span>↘</span>
+                </button>
+
+                <span class="hint">
+                    BEST EXPERIENCED ON DESKTOP
+                </span>
+
+            </div>
+
+        </section>
+
+        <section
+            class="world-wrap"
+            aria-label="Interactive 3D sketchbook world">
+
+            <div class="world-label">
+                <span>FIG. 01</span>
+                THE LITTLE WORLD OF HASAAN
+            </div>
+
+            <div id="world"></div>
+
+            <div class="world-controls">
+                <span>WASD / ARROWS TO WALK · E TO OPEN</span>
+                <span>DRAG TO ORBIT · SCROLL TO ZOOM</span>
+            </div>
+
+            <div class="world-tip" id="worldTip">
+                WALK CLOSE TO AN EXHIBIT · PRESS E
+            </div>
+
+            <div class="world-stamp">
+                MADE OF<br>
+                LINES &<br>
+                LOGIC
+            </div>
+
+            <div class="touch-pad" aria-label="Touch movement controls">
+
+                <button data-move="w" aria-label="Move forward">
+                    ↑
+                </button>
+
+                <div>
+                    <button data-move="a" aria-label="Move left">
+                        ←
+                    </button>
+
+                    <button data-move="s" aria-label="Move backward">
+                        ↓
+                    </button>
+
+                    <button data-move="d" aria-label="Move right">
+                        →
+                    </button>
+                </div>
+
+                <button data-action="interact" aria-label="Open nearby exhibit">
+                    E / OPEN
+                </button>
+
+            </div>
+
+            <div class="mobile-enter">
+                MOVE WITH ARROWS · WALK CLOSE AND TAP E / OPEN
+            </div>
+
+        </section>
+
+        <section class="below">
+
+            <div class="section-heading">
+                <span>01 / FIELD NOTES</span>
+
+                <h2>
+                    Things I'm<br>
+                    <em>building.</em>
+                </h2>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card" data-project="hospital">
+
+                    <div class="project-art hospital-art">
+                        <span>✚</span>
+                        <i>HOSPITAL<br>SYSTEM</i>
+                    </div>
+
+                    <div class="project-meta">
+                        <span>01 — C++ / OOP / QT</span>
+                        <span>↗</span>
+                    </div>
+
+                    <h3>Smart Hospital Management</h3>
+
+                    <p>
+                        A university group project exploring patient,
+                        staff, appointment and emergency workflows.
+                    </p>
+
+                </article>
+
+                <article class="project-card" data-project="game">
+
+                    <div class="project-art game-art">
+                        <span>✳</span>
+                        <i>DIE<br>AGAIN</i>
+                    </div>
+
+                    <div class="project-meta">
+                        <span>02 — C++ / RAYLIB</span>
+                        <span>↗</span>
+                    </div>
+
+                    <h3>Die Again</h3>
+
+                    <p>
+                        A small 2D game experiment built while learning
+                        object-oriented programming and game logic.
+                    </p>
+
+                </article>
+
+                <article class="project-card" data-project="portfolio">
+
+                    <div class="project-art portfolio-art">
+                        <span>◎</span>
+                        <i>THIS<br>WORLD</i>
+                    </div>
+
+                    <div class="project-meta">
+                        <span>03 — THREE.JS / WEB</span>
+                        <span>↗</span>
+                    </div>
+
+                    <h3>This Interactive Portfolio</h3>
+
+                    <p>
+                        A tiny 3D playground combining procedural geometry,
+                        sketch-like visuals and interaction.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="about">
+
+            <div>
+                <span class="eyebrow">
+                    02 / A QUICK INTRODUCTION
+                </span>
+
+                <h2>
+                    Curious by default.<br>
+                    <em>Developer by practice.</em>
+                </h2>
+            </div>
+
+            <p>
+                I'm studying Artificial Intelligence at UET Lahore.
+                I enjoy understanding how things work, building projects
+                with C++ and exploring the creative side of the web.
+                Currently learning, experimenting and collecting
+                better questions.
+            </p>
+
+            <div class="skill-list">
+                <span>C++</span>
+                <span>OOP</span>
+                <span>PYTHON</span>
+                <span>HTML / CSS</span>
+                <span>JAVASCRIPT</span>
+                <span>THREE.JS</span>
+            </div>
+
+        </section>
+
+        <footer>
+
+            <div>
+                <span class="eyebrow">
+                    03 / SEND A SIGNAL
+                </span>
+
+                <h2>
+                    Have an idea?<br>
+                    <em>Let's make it real.</em>
+                </h2>
+            </div>
+
+            <div class="contact-links">
+
+                <a href="mailto:hasaanaligetslaid@gmail.com">
+                    EMAIL ↗
+                </a>
+
+                <a
+                    href="https://github.com/HasaanAli221"
+                    target="_blank"
+                    rel="noreferrer">
+                    GITHUB ↗
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/hasaan-ali-qasim-563a313b7"
+                    target="_blank"
+                    rel="noreferrer">
+                    LINKEDIN ↗
+                </a>
+
+            </div>
+
+            <small>
+                DRAWN WITH CURIOSITY · BUILT WITH CODE ·
+                © 2026 HASAAN ALI
+            </small>
+
+        </footer>
+
+    </main>
+
+    <dialog id="infoDialog">
+
+        <button class="close-dialog" aria-label="Close">
+            ×
+        </button>
+
+        <p class="eyebrow" id="dialogKicker">
+            FIELD NOTE
+        </p>
+
+        <h2 id="dialogTitle"></h2>
+
+        <p id="dialogText"></p>
+
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+
+</body>
+</html>
