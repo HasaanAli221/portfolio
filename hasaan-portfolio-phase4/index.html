@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasaan Ali | Island portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/main.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D floating island you can walk around"></canvas>
+<header><h1>Hasaan Ali</h1><p>AI student at UET Lahore</p></header>
+<nav aria-label="Portfolio sections">
+<button data-open="about">About</button><button data-open="skills">Skills</button><button data-open="projects">Projects</button><button data-open="contact">Contact</button><button data-open="plain">Plain view</button>
+</nav>
+<button id="prompt" hidden></button>
+<dialog id="panel"><button id="close">Close</button><div id="panel-content"></div></dialog>
+<p class="hint">Move with WASD or arrows. Drag to look, scroll to zoom.</p>
+<div id="stick" aria-label="Movement joystick"><span></span></div>
+<div id="loader" role="status"><div class="orb"></div><p id="status">Raising the island…</p><button data-open="plain">Skip to plain view</button></div>
+<script type="module">
+import('./src/ui/panels.js').then(() => import('./src/main.js')).catch(err => {
+  console.error(err);
+  document.getElementById('loader').classList.add('failed');
+  document.getElementById('status').textContent =
+    'The island could not load. Check your internet connection and WebGL support, then refresh.';
+});
+</script>
+</body>
+</html>
